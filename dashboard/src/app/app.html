@@ -1,0 +1,316 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <aside class="sidebar" [style.transform]="getParallaxTransform(-0.02)">
+    <div class="sidebar-header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect width="24" height="24" rx="6" fill="#1a1a1a"/>
+          <path d="M7 12h10M12 7v10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">Zarss</span>
+      </div>
+    </div>
+
+    <div class="user-profile">
+      <div class="avatar-wrapper">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face" alt="User" class="user-avatar">
+      </div>
+      <div class="user-info">
+        <span class="welcome-text">Welcome Back,</span>
+        <span class="user-name">Mark Johnson</span>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      @for (item of navItems; track item.label) {
+        <a
+          class="nav-item"
+          [class.active]="item.active"
+          [class.hovered]="hoveredNavItem === item.label"
+          (click)="setActiveNav(item.label)"
+          (mouseenter)="hoveredNavItem = item.label"
+          (mouseleave)="hoveredNavItem = null"
+        >
+          <span class="nav-icon" [attr.data-icon]="item.icon">
+            @switch (item.icon) {
+              @case ('dashboard') {
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1"/>
+                  <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+              }
+              @case ('statistics') {
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 20V10M12 20V4M6 20v-6"/>
+                </svg>
+              }
+              @case ('payment') {
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="5" width="20" height="14" rx="2"/>
+                  <path d="M2 10h20"/>
+                </svg>
+              }
+              @case ('transactions') {
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+                </svg>
+              }
+              @case ('products') {
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/>
+                  <circle cx="7" cy="7" r="1"/>
+                </svg>
+              }
+              @case ('customer') {
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                </svg>
+              }
+              @case ('messages') {
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                </svg>
+              }
+              @case ('settings') {
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+              }
+            }
+          </span>
+          <span class="nav-label">{{ item.label }}</span>
+          @if (item.badge) {
+            <span class="nav-badge">{{ item.badge }}</span>
+          }
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      <a class="nav-item logout">
+        <span class="nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>
+          </svg>
+        </span>
+        <span class="nav-label">Log Out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" #mainContent (scroll)="onMainScroll($event)">
+    <div class="content-wrapper">
+      <!-- Header -->
+      <header class="dashboard-header" [style.transform]="getParallaxTransform(-0.01)">
+        <div class="header-left">
+          <h1 class="page-title">Dashboard</h1>
+          <span class="page-subtitle">Payments Updates</span>
+        </div>
+        <div class="search-box">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input type="text" placeholder="Search">
+        </div>
+      </header>
+
+      <!-- Stats Cards -->
+      <section class="stats-cards" [style.transform]="getParallaxTransform(-0.015)">
+        <div class="stat-card balance">
+          <div class="stat-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v12M8 10h8M8 14h8"/>
+            </svg>
+            <span>Balance</span>
+          </div>
+          <div class="stat-trend positive">+17%</div>
+          <div class="stat-value">$ 56,874</div>
+          <div class="stat-chart balance-chart">
+            <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+              <path d="M0,25 Q10,20 20,22 T40,18 T60,15 T80,10 T100,5" fill="none" stroke="#8bc34a" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="stat-card sales">
+          <div class="stat-icon yellow">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+            </svg>
+            <span>Sales</span>
+          </div>
+          <div class="stat-trend positive">+23%</div>
+          <div class="stat-value">$ 24,575</div>
+          <div class="stat-chart sales-chart">
+            <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+              <path d="M0,20 Q15,25 30,15 T60,20 T100,10" fill="none" stroke="#c5a84a" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="stat-card upgrade">
+          <div class="upgrade-content">
+            <h3>Upgrade</h3>
+            <p>Get more information and opportunities</p>
+            <button class="upgrade-btn">Go Pro</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Section -->
+      <section class="charts-section">
+        <div class="chart-card weekly-chart" [style.transform]="getParallaxTransform(-0.008)">
+          <div class="chart-header">
+            <div class="chart-title">
+              <h3>User in The Last Week</h3>
+              <span class="chart-value">+ 3,2%</span>
+            </div>
+            <a href="#" class="chart-link">See statistics for all time</a>
+          </div>
+          <div class="bar-chart">
+            <div class="chart-y-axis">
+              <span>40 K</span>
+              <span>30 K</span>
+              <span>20 K</span>
+              <span>10 K</span>
+              <span>0 K</span>
+            </div>
+            <div class="chart-bars">
+              @for (bar of chartData; track bar.day; let i = $index) {
+                <div class="bar-wrapper">
+                  <div
+                    class="bar"
+                    [style.height.%]="bar.height"
+                    [class.highlighted]="i === 2"
+                    (mouseenter)="onBarHover(i, $event)"
+                    (mouseleave)="onBarHover(null)"
+                  >
+                    @if (hoveredBar() === i || i === 2) {
+                      <div class="bar-tooltip">
+                        <span class="tooltip-value">$ {{ bar.value | number }}</span>
+                        <span class="tooltip-indicator"></span>
+                      </div>
+                    }
+                  </div>
+                  <span class="bar-label">{{ bar.day }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Orders Section -->
+      <section class="orders-section" [style.transform]="getParallaxTransform(-0.005)">
+        <div class="orders-header">
+          <h3>Last Orders</h3>
+          <div class="orders-actions">
+            <span class="update-badge">Data Updates Every 3 Hours</span>
+            <a href="#" class="view-all">View All Orders</a>
+          </div>
+        </div>
+        <div class="orders-table">
+          @for (order of orders; track order.name) {
+            <div class="order-row">
+              <div class="order-user">
+                <div class="order-avatar" [style.background-color]="getAvatarColor(order.avatar)">
+                  {{ order.avatar }}
+                </div>
+                <span class="order-name">{{ order.name }}</span>
+              </div>
+              <div class="order-amount">{{ order.amount }}</div>
+              <div class="order-status" [class]="getStatusClass(order.status)">
+                <span class="status-dot"></span>
+                {{ order.status }}
+              </div>
+              <div class="order-date">{{ order.date }}</div>
+            </div>
+          }
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Right Panel -->
+  <aside class="right-panel" [style.transform]="getParallaxTransform(-0.012)">
+    <div class="profits-card">
+      <div class="profits-header">
+        <h3>Monthly Profits</h3>
+        <button class="more-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="5" cy="12" r="2"/>
+            <circle cx="12" cy="12" r="2"/>
+            <circle cx="19" cy="12" r="2"/>
+          </svg>
+        </button>
+      </div>
+      <p class="profits-subtitle">Total Profit Growth of 26%</p>
+
+      <div class="donut-chart">
+        <svg viewBox="0 0 100 100" class="donut">
+          <!-- Base circle (Offline Sales - purple ~16% shown as base) -->
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#b8a8d4" stroke-width="20"/>
+          <!-- Giveaway segment - cream/beige 60% = 150.72 -->
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#e8e4d8" stroke-width="20"
+            stroke-dasharray="150.72 251.2" stroke-dashoffset="0" class="donut-segment giveaway"/>
+          <!-- Affiliate segment - tan 24% = 60.29, offset by giveaway -->
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#d4c8a8" stroke-width="20"
+            stroke-dasharray="60.29 251.2" stroke-dashoffset="-150.72" class="donut-segment affiliate"/>
+        </svg>
+        <div class="donut-center">
+          <span class="donut-label">Total</span>
+          <span class="donut-value">$76,356</span>
+        </div>
+      </div>
+
+      <div class="profit-legend">
+        <div class="legend-item">
+          <span class="legend-color giveaway"></span>
+          <span class="legend-label">Giveaway</span>
+          <span class="legend-value">60%</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color affiliate"></span>
+          <span class="legend-label">Affiliate</span>
+          <span class="legend-value">24%</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color offline"></span>
+          <span class="legend-label">Offline Sales</span>
+          <span class="legend-value">16%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="recent-sales">
+      <div class="sales-header">
+        <h3>Recent Sales</h3>
+        <a href="#" class="see-all">See All</a>
+      </div>
+      <div class="sales-list">
+        @for (sale of recentSales; track sale.name) {
+          <div class="sale-item">
+            <div class="sale-user">
+              <div class="sale-avatar" [style.background-color]="getAvatarColor(sale.avatar)">
+                <img [src]="'https://i.pravatar.cc/40?u=' + sale.name" [alt]="sale.name">
+              </div>
+              <div class="sale-info">
+                <span class="sale-name">{{ sale.name }}</span>
+                <span class="sale-time">{{ sale.time }}</span>
+              </div>
+            </div>
+            <span class="sale-amount">{{ sale.amount }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </aside>
+</div>
